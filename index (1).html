@@ -1,0 +1,209 @@
+<!doctype html><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><title>Wish Box surprises</title>
+<meta name="claude:search" content="Make a personalised greeting surprise for birthday, New Year, wedding, friendship day, best friend day, all eight Valentine week days, anniversary, Diwali or Raksha Bandhan. Add names, reasons, photos and a letter, then save it as a file to send. A mobile greeting card website with confetti and music.">
+<style id="app-style">
+:root{color-scheme:dark;--bg:#1b1030;--bg2:#43204f;--accent:#ff9a5a;--fg:#fff6ee;--dim:#d9c6d8;--card:#ffffff14;--paper:#fbf1dc;--ink:#4a2c1d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(120% 80% at 50% 100%,var(--bg2),var(--bg) 70%) fixed var(--bg);color:var(--fg);font:16px/1.5 Nunito,system-ui,sans-serif;min-height:100vh}
+h1,h2,.big{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.2;text-wrap:balance}
+h1{font-size:2rem}h2{font-size:1.5rem}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 12px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;max-width:520px;margin:auto}
+.pill{background:var(--card);border:1px solid #ffffff30;color:var(--fg);border-radius:99px;padding:6px 14px;white-space:nowrap}
+.chips{display:flex;gap:8px;overflow-x:auto;max-width:520px;margin:8px auto 0;padding:2px}
+.chips .pill[aria-pressed=true]{background:var(--accent);color:#251018;border-color:var(--accent);font-weight:800}
+main{max-width:520px;margin:auto;padding:24px 20px 110px;text-align:center;display:flex;flex-direction:column;gap:18px;align-items:center}
+.dim{color:var(--dim)}
+.go{background:var(--accent);color:#251018;border:0;border-radius:99px;padding:14px 34px;font-weight:800;min-width:220px}
+.ghost{background:none;border:0;color:var(--dim);text-decoration:underline}
+.hero{font-size:7rem;background:none;border:0;line-height:1.2;filter:drop-shadow(0 0 30px var(--accent))}
+@keyframes beat{50%{transform:scale(1.12)}}
+.items{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.items button{font-size:3.2rem;background:none;border:0;transition:.3s;filter:grayscale(1) brightness(.6)}
+.items button.on{filter:none;transform:scale(1.15)}
+.balloons{display:flex;gap:6px;justify-content:center;width:100%}
+.balloon{width:17%;aspect-ratio:4/5;border:0;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;box-shadow:inset -8px -10px 18px #0004;animation:float 3s ease-in-out infinite;position:relative;margin-bottom:28px}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:28px;background:#fff8}
+.balloon.pop{visibility:hidden}
+@keyframes float{50%{translate:0 -10px}}
+.reason{width:100%;text-align:left;background:var(--card);border:1px solid var(--accent);border-radius:16px;padding:12px 16px}
+.reason small{color:var(--accent);font-weight:800;display:block}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding:12px 10%}
+.photo{flex:0 0 100%;min-width:0;scroll-snap-align:center;background:#fffaf0;color:var(--ink);padding:12px 12px 8px;border-radius:6px;box-shadow:0 10px 30px #0006;rotate:-2deg}
+.photo:nth-child(even){rotate:2deg}
+.photo img,.photo div{width:100%;aspect-ratio:4/5;object-fit:cover;display:grid;place-items:center;font-size:5rem;background:#f1dfc4}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--card);border:2px dashed #ffffff55;color:var(--fg);font-size:2rem;display:grid;place-items:center}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.slot button{position:absolute;top:4px;right:4px;border:0;border-radius:99px;width:32px;height:32px;background:#000a;color:#fff}
+.env{width:100%;aspect-ratio:8/5;border:0;border-radius:12px;background:linear-gradient(to bottom right,transparent 49.6%,#0002 50%) ,linear-gradient(to bottom left,transparent 49.6%,#0002 50%),var(--accent);font-size:2.5rem}
+.paper{width:100%;text-align:left;background:var(--paper) repeating-linear-gradient(transparent 0 31px,#c9a36b33 31px 32px);color:var(--ink);border-radius:14px;padding:24px;font:600 1.1rem/32px Kalam,cursive;white-space:pre-wrap;overflow-wrap:break-word}
+form{width:100%;text-align:left;display:flex;flex-direction:column;gap:12px}
+label{display:flex;flex-direction:column;gap:4px;font-weight:700}
+input,textarea{width:100%;background:var(--card);border:1px solid #ffffff40;border-radius:12px;padding:10px 12px;color:var(--fg)}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+canvas.bg{z-index:0}main{position:relative;z-index:1}
+.a-beat{animation:beat 1.2s ease-in-out infinite}
+.a-bounce{animation:bounce 1.1s ease-in-out infinite}@keyframes bounce{50%{translate:0 -28px}}
+.a-flash{animation:flash .9s ease-in-out infinite}@keyframes flash{50%{filter:drop-shadow(0 0 60px var(--accent)) brightness(1.4);scale:1.1}}
+.a-sway{animation:sway 3s ease-in-out infinite}@keyframes sway{0%,100%{rotate:-10deg}50%{rotate:10deg}}
+.a-wiggle{animation:wiggle .8s ease-in-out infinite}@keyframes wiggle{0%,100%{rotate:-14deg}50%{rotate:14deg;scale:1.1}}
+.a-flip{animation:flip 2.4s linear infinite}@keyframes flip{to{transform:rotateY(360deg)}}
+.a-swing{transform-origin:top center;animation:sway 1.8s ease-in-out infinite}
+.a-spin{animation:spin 4s linear infinite}@keyframes spin{to{rotate:360deg}}
+.a-squeeze{animation:squeeze 1.5s ease-in-out infinite}@keyframes squeeze{50%{scale:1.25 .85}}
+.go-in{animation:fade .6s ease-out}
+.in-rise,.in-hearts,.in-bubbles{--from:0 60px}.in-rain,.in-petals,.in-sway{--from:0 -60px}.in-converge,.in-weave{--from:-80px 0}.in-zigzag,.in-bounce,.in-pairs{--from:80px 0}
+@keyframes fade{from{opacity:.2;translate:var(--from,0 0);scale:.94}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Kalam:wght@400;700&family=Nunito:wght@400;700;800&display=swap">
+<script id="app">
+(()=>{
+const O={
+birthday:{w:'Birthday Star',op:'A birthday treat for you',s:'With birthday wishes',n:'Birthday',i:'🎂',c:['#1b1030','#4a2050','#ff9a5a'],hi:'Happy Birthday',open:'🎁',act:'Light the candles',hint:'Tap each candle',it:'🕯️',why:'reasons you are loved',r:['You remember the little things','Your laugh is my favourite sound','You believe in me when I don’t','You make ordinary days special','The world is kinder with you in it'],l:'Every year I look for the perfect words. Here are the honest ones: you make my days worth remembering. Have the happiest birthday!'},
+newyear:{w:'Superstar',op:'Something to start your year',s:'Cheers to the new year',n:'New Year',i:'🎆',c:['#07142e','#16306a','#ffd45a'],hi:'Happy New Year',open:'🎊',act:'Set off the fireworks',hint:'Tap every rocket',it:'🚀',why:'wishes for your year',r:['Good health every single day','Work that makes you proud','Trips you will never forget','People who stand by you','Courage to try something new'],l:'Another year is here. Thank you for being part of the last one. I hope this one brings you peace, luck and many reasons to smile.'},
+marriage:{w:'Lovely Couple',op:'A little gift for the newlyweds',s:'With warm blessings',n:'Marriage',i:'💍',c:['#2a0f1a','#6b1f36','#f5c66b'],hi:'Happy Married Life',open:'💌',act:'Shower the flowers',hint:'Tap every flower',it:'🌸',why:'blessings for you both',r:['May you always choose each other','May your home be full of laughter','May patience come easily','May your dreams grow together','May love feel new every year'],l:'Congratulations on your wedding! Two families are happier today. Wishing you a lifetime of love, respect and togetherness.'},
+friendship:{w:'Friend',op:'Something for my friend',s:'Your friend',n:'Friendship Day',i:'🤝',c:['#06231f','#0f4f47','#ffc94d'],hi:'Happy Friendship Day',open:'🤝',act:'Tie the friendship bands',hint:'Tap every band',it:'🎗️',why:'reasons you’re my friend',r:['You pick up when it matters','You tell me the truth','You share your food (sometimes)','Our jokes make no sense to others','You never let me walk alone'],l:'Friends like you are rare. Thank you for the laughs, the advice and all the times you just stayed. Here is to many more.'},
+rose:{w:'My Rose',op:'A rose is waiting for you',s:'Yours, with a rose',n:'Rose Day',i:'🌹',c:['#26060c','#6e0f22','#ff6b7d'],hi:'Happy Rose Day',open:'🌹',act:'Gather your bouquet',hint:'Tap every rose',it:'🌹',why:'roses, one reason each',r:['Red, because I love you','Pink, for your sweetness','Yellow, for the joy you bring','White, for the calm you bring','Orange, for how you excite me'],l:'A rose fades, but what I feel does not. Here is a bouquet made only for you.'},
+propose:{w:'My Forever',op:'I have a question for you',s:'Hopefully yours',n:'Propose Day',i:'💍',c:['#140a2e','#3a1f6b','#c9a6ff'],hi:'Will you be mine?',open:'💍',act:'Put the ring together',hint:'Tap every spark',it:'✨',why:'promises that come with my question',r:['I will listen','I will stand by you','I will make you laugh','I will respect your dreams','I will keep choosing you'],l:'I have practised this many times. The simple truth is that I want you in all my tomorrows. Will you be mine?'},
+chocolate:{w:'Sweetheart',op:'Something sweet for you',s:'Sweetly yours',n:'Chocolate Day',i:'🍫',c:['#1c0e07','#4d2a14','#e8b071'],hi:'Happy Chocolate Day',open:'🍫',act:'Unwrap the chocolates',hint:'Tap every piece',it:'🍫',why:'sweet things about you',r:['Your voice','Your kindness','Your giggle','The way you say my name','How you care'],l:'Life has bitter days and sweet ones. You make most of mine sweet. Save me one square.'},
+teddy:{w:'Cuddle Bug',op:'A soft surprise for you',s:'Big teddy hugs',n:'Teddy Day',i:'🧸',c:['#1d1a3a','#4a3f7a','#ffcf9f'],hi:'Happy Teddy Day',open:'🧸',act:'Hug all the teddies',hint:'Tap every teddy',it:'🧸',why:'reasons you are cuddly',r:['You are warm','You are safe to talk to','You forgive softly','You make bad days small','You feel like home'],l:'I can’t be next to you every minute, so keep this teddy as my stand-in.'},
+promise:{w:'My Person',op:'A promise, just for you',s:'I promise, always',n:'Promise Day',i:'🤞',c:['#05212e','#0b4a5e','#7fe7ff'],hi:'Happy Promise Day',open:'🤞',act:'Seal the promises',hint:'Tap every seal',it:'🤞',why:'promises to you',r:['Honesty, always','Time for you','Patience on hard days','Your secrets stay safe','No giving up on us'],l:'I won’t promise a perfect life. I promise to be there for the real one.'},
+hug:{w:'Jaan',op:'Arms wide open for you',s:'Hugging you',n:'Hug Day',i:'🤗',c:['#2a1206','#7a3b14','#ffb27a'],hi:'Happy Hug Day',open:'🤗',act:'Send five hugs',hint:'Tap every hug',it:'🤗',why:'kinds of hugs for you',r:['The good morning hug','The I missed you hug','The it will be okay hug','The proud of you hug','The don’t go yet hug'],l:'If I could, I would hold you right now and not say a word. Consider this the longest hug.'},
+kiss:{w:'Darling',op:'Sealed with a kiss',s:'Kisses',n:'Kiss Day',i:'💋',c:['#2e0618','#8a1247','#ff9ec4'],hi:'Happy Kiss Day',open:'💋',act:'Blow the kisses',hint:'Tap every kiss',it:'💋',why:'reasons to blow you a kiss',r:['For your forehead, respect','For your cheek, affection','For your hand, devotion','For your smile','Just because'],l:'This one travels by screen until I can deliver it myself.'},
+valentine:{w:'Love',op:'A little love, just for you',s:'All my love',n:'Valentine’s Day',i:'❤️',c:['#2b0718','#7a1540','#ff8fab'],hi:'Happy Valentine’s Day',open:'❤️',act:'Fill the hearts',hint:'Tap every heart',it:'❤️',why:'things I love about you',r:['Your smile','The way you care','How you listen','Your silly side','That you chose me'],l:'I don’t say it enough: you are my favourite person. Every day with you feels like home. Will you be my Valentine?'},
+bestie:{w:'Bestie',op:'For my number one person',s:'Your partner in crime',n:'Best Friend Day',i:'👯',c:['#0d1b3d','#2846a8','#7dffb2'],hi:'Happy Best Friend Day',open:'👯',act:'Do the secret high fives',hint:'Tap every hand',it:'🖐️',why:'reasons you are my bestie',r:['You know what my face is saying','You keep every secret','You laugh before I finish','You pick me up at my worst','No one else could replace you'],l:'Out of everyone, you are the one I call first. Thank you for knowing all my stories and staying anyway.'},
+anniversary:{w:'My Better Half',op:'To the one I celebrate',s:'Forever yours',n:'Anniversary',i:'🥂',c:['#161233','#3b2d6e','#f3b7e4'],hi:'Happy Anniversary',open:'🥂',act:'Raise the glasses',hint:'Tap every glass',it:'🥂',why:'favourite things about us',r:['We still laugh together','We forgive quickly','We make a good team','Home is wherever we are','We are only getting started'],l:'Another year of us. Thank you for every ordinary morning and every big day. I would do it all again with you.'},
+diwali:{w:'Dear One',op:'Festive light for you',s:'Warm Diwali wishes',n:'Diwali',i:'🪔',c:['#1a0d05','#5a2a08','#ffb627'],hi:'Happy Diwali',open:'🪔',act:'Light the diyas',hint:'Tap every diya',it:'🪔',why:'wishes of light',r:['Light in your home','Sweetness in your words','Growth in your work','Health for your family','Joy that stays all year'],l:'May the lamps of Diwali brighten every corner of your life. Wishing you and your family happiness and prosperity.'},
+rakhi:{w:'Dear Sibling',op:'A thread of love for you',s:'Your sibling',n:'Raksha Bandhan',i:'🧵',c:['#230d2b','#5b1c5e','#7fe0c3'],hi:'Happy Raksha Bandhan',open:'🎀',act:'Tie the rakhi',hint:'Tap every thread',it:'🧵',why:'reasons I’m glad we’re family',r:['You always take my side','You keep my secrets','You annoy me like nobody else','You show up for me','Childhood was better with you'],l:'We fight, we tease, and we still have each other’s backs. Happy Raksha Bandhan to the one who knows me best.'}};
+// [motion, particles, hero animation, instrument, seconds per beat, melody as semitones from middle C (null = rest)]
+const FX={
+birthday:['rise',['🎈','🎈','🎂','⭐'],'bounce','triangle',.3,[7,7,9,7,12,11,null,7,7,9,7,14,12,null,7,7,19,16,12,11,9,null,17,17,16,12,14,12]],
+newyear:['firework',['✨','⭐'],'flash','square',.34,[7,12,12,12,16,14,12,14,16,14,12,12,16,19,21]],
+marriage:['petals',['🌸','🌼','🤍'],'sway','sine',.52,[16,14,12,11,9,7,9,11,12,11,9,7,5,4,5,2]],
+friendship:['bounce',['🤝','⭐','💛'],'wiggle','square',.22,[0,4,7,4,9,7,null,5,9,12,9,7,4,0,2,4]],
+valentine:['hearts',['❤️','💕','💖'],'beat','sine',.42,[4,7,12,11,9,7,null,9,12,16,14,12,9,7]],
+rose:['sway',['🌹','🥀','🌹'],'sway','triangle',.45,[9,12,14,16,17,16,14,11,7,9,11,12,9,9,8,9]],
+propose:['spiral',['✨','💍','💜'],'flip','sine',.38,[0,7,12,16,14,12,null,5,9,12,17,16,14,12]],
+chocolate:['rain',['🍫','🍬','🤎'],'wiggle','triangle',.26,[5,9,12,9,10,9,7,null,5,7,9,5,2,4,5]],
+teddy:['swing',['🧸','💛','☁️'],'swing','sine',.4,[0,0,7,7,9,9,7,null,5,5,4,4,2,2,0]],
+promise:['orbit',['🤞','💫','🔹'],'spin','triangle',.48,[2,9,7,6,7,9,14,null,11,9,7,6,4,2]],
+hug:['converge',['🤗','🧡','💛'],'squeeze','sine',.5,[4,5,7,12,9,null,7,5,4,2,4,7,0]],
+kiss:['zigzag',['💋','💗','😘'],'beat','triangle',.33,[12,11,12,7,null,9,7,4,5,7,9,12,11,12]],
+anniversary:['bubbles',['🫧','🥂','🤍'],'sway','triangle',.36,[7,11,14,19,18,14,11,null,9,12,16,21,19,16,14]],
+diwali:['sparks',['🪔','✨','🎇'],'flash','square',.24,[2,4,7,9,11,9,7,4,2,null,9,11,14,11,9,7,4,2]],
+rakhi:['weave',['🧵','🌼','💫'],'swing','triangle',.3,[7,9,12,9,7,4,2,null,4,7,9,7,4,2,0]]};
+FX.bestie=['pairs',['👯','🌟','💚'],'bounce','square',.2,[0,4,7,12,null,11,9,7,9,null,5,9,12,17,16,12,14,12]];
+const MD={rose:7,propose:8,chocolate:9,teddy:10,promise:11,hug:12,kiss:13,valentine:14};
+const $=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a))x.startsWith('on')?e[x]=v:e.setAttribute(x,v);e.append(...k.filter(v=>v!=null));return e};
+const STEPS=['open','moment','wishes','memories','letter','finale'];
+let gift=null;
+try{const g=document.getElementById('gift');if(g)gift=JSON.parse(g.textContent);else if(location.hash.startsWith('#g-'))gift=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(location.hash.slice(3).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))}catch(e){}
+const viewer=!!gift;
+const D=Object.assign({o:'birthday',to:'',from:'Me',date:'',r:null,l:null,p:[]},gift||{});
+if(!Object.hasOwn(O,D.o))D.o='birthday';
+let step=0,timer,sound=false,ac;
+const cv=$('canvas'),cx=cv.getContext('2d');let bits=[];
+function boom(n=120,x=.5,y=.35){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;cv.width=innerWidth;cv.height=innerHeight;const run=!bits.length;
+ for(let i=0;i<n;i++){const a=Math.random()*6.28,s=2+Math.random()*7;bits.push({x:x*cv.width,y:y*cv.height,dx:Math.cos(a)*s,dy:Math.sin(a)*s-3,h:Math.random()*360,t:90+Math.random()*40})}
+ if(run)(function f(){cx.clearRect(0,0,cv.width,cv.height);bits=bits.filter(b=>b.t-->0);for(const b of bits){b.x+=b.dx;b.y+=b.dy;b.dy+=.14;b.dx*=.98;cx.fillStyle=`hsl(${b.h} 90% 65%)`;cx.fillRect(b.x,b.y,6,9)}if(bits.length)requestAnimationFrame(f)})()}
+let bus,song,playing;
+const hz=n=>261.63*2**(n/12);
+function note(f,at=0,len=.35,vol=.12){if(!sound)return;ac=ac||new AudioContext();if(!bus){bus=ac.createGain();bus.connect(ac.destination)}const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at,w=FX[D.o][3];o.type=w;o.frequency.value=f;const v=w==='square'?vol*.45:vol;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(bus);o.start(t);o.stop(t+len+.05)}
+const tune=()=>[0,4,7,12].forEach((n,i)=>note(hz(n+12),i*.09,.3));
+function music(){const key=sound?D.o:null;if(key===playing)return;playing=key;clearTimeout(song);if(bus){bus.disconnect();bus=null}if(!key)return;
+ const[, , ,,beat,mel]=FX[key];(function loop(){mel.forEach((n,i)=>{if(n===null)return;note(hz(n),i*beat+.4,beat*1.6);if(i%4===0)note(hz(n-12),i*beat+.4,beat*3,.05)});song=setTimeout(loop,(mel.length*beat+1.6)*1000)})()}
+// ambient animation, one motion per occasion
+const bg=$('canvas',{class:'bg','aria-hidden':'true'}),bx=bg.getContext('2d');let amb=[],ambKey;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function seed(){ambKey=D.o;const g=FX[D.o][1];amb=Array.from({length:22},(_,i)=>({c:g[i%g.length],x:Math.random(),y:Math.random(),s:rnd(14,30),v:rnd(.5,1.5),p:rnd(0,6.28)}))}
+function ambient(ms){requestAnimationFrame(ambient);if(ambKey!==D.o)seed();const W=innerWidth,H=innerHeight,t=ms/1000,m=FX[D.o][0];if(bg.width!==W||bg.height!==H){bg.width=W;bg.height=H}bx.clearRect(0,0,W,H);bx.textAlign='center';bx.textBaseline='middle';
+ const wrap=v=>((v%1)+1)%1,pad=(v,d)=>wrap(v)*(d+80)-40;
+ amb.forEach((q,i)=>{let x=q.x*W,y=q.y*H,a=0,k=1,al=.55;const sp=q.v*t;
+  switch(m){
+  case'rise':y=pad(q.y-sp*.05,H);x+=Math.sin(sp+q.p)*14;break;
+  case'firework':{const cyc=t*.55+(i%3)/3,n=Math.floor(cyc),u=cyc-n,g=i%3,cx_=W*wrap(Math.sin(n*7+g*3)*9),cy=H*(.15+.5*wrap(Math.sin(n*5+g)*7)),ang=Math.floor(i/3)/7*6.28;x=cx_+Math.cos(ang)*u*140;y=cy+Math.sin(ang)*u*140+u*u*60;al=(1-u)*.9;k=.7;break}
+  case'petals':y=pad(q.y+sp*.045,H);x=pad(q.x+sp*.012,W)+Math.sin(sp*1.3+q.p)*30;a=sp+q.p;break;
+  case'bounce':y=H-30-Math.abs(Math.sin(sp*1.8+q.p))*H*.45*q.v/1.5;x=pad(q.x+t*.015,W);break;
+  case'hearts':y=pad(q.y-sp*.06,H);k=1+.25*Math.sin(t*5+q.p);x+=Math.sin(sp*.8+q.p)*20;break;
+  case'sway':y=pad(q.y+sp*.025,H);x+=Math.sin(t+q.p)*55;a=Math.sin(t+q.p)*.6;break;
+  case'spiral':{const r=wrap(q.y+sp*.04)*Math.max(W,H)*.6,an=q.p+t*.5+r*.01;x=W/2+Math.cos(an)*r;y=H/2+Math.sin(an)*r;break}
+  case'rain':y=pad(q.y+sp*.14,H);a=sp*2;break;
+  case'swing':{const an=Math.sin(t*1.4*q.v+q.p)*.5,len=q.y*H*.55+60;x=q.x*W+Math.sin(an)*len;y=Math.cos(an)*len;a=-an;bx.strokeStyle='#ffffff25';bx.beginPath();bx.moveTo(q.x*W,0);bx.lineTo(x,y);bx.stroke();break}
+  case'orbit':{const r=60+(i%4)*55,an=q.p+t*(i%2?.5:-.35);x=W/2+Math.cos(an)*r;y=H/2+Math.sin(an)*r*1.3;break}
+  case'converge':{const u=wrap(q.y+sp*.09),side=i%2?1:-1;x=W/2+side*(1-u)*(W/2+40);y=q.x*H+Math.sin(u*3.14)*-40;al=.7*(1-u*u);k=.8+u*.8;break}
+  case'zigzag':y=pad(q.y-sp*.07,H);x+=(Math.abs(wrap(sp*.35+q.p)-.5)-.25)*160;break;
+  case'bubbles':y=pad(q.y-sp*.03,H);k=.6+wrap(q.y-sp*.03)*.9;x+=Math.sin(sp*2+q.p)*8;al=.45;break;
+  case'sparks':al=Math.abs(Math.sin(t*3*q.v+q.p))*.85;k=.5+al;y-=wrap(sp*.3)*30;break;
+  case'pairs':{const u=Math.floor(i/2),an=t*2+u;x=pad(u*.091+t*.02,W)+Math.cos(an+(i%2)*3.14)*26;y=pad((u*.37)%1-t*.03,H)+Math.sin(an+(i%2)*3.14)*26;break}
+  case'weave':x=pad(q.x+t*.05*(i%2?1:-1),W);y=q.y*H+Math.sin(x*.03+q.p)*35;a=Math.sin(x*.03)*.8;break}
+  bx.save();bx.globalAlpha=al;bx.translate(x,y);bx.rotate(a);bx.font=q.s*k+'px serif';bx.fillText(q.c,0,0);bx.restore()})}
+const head=$('header'),main=$('main');
+const who=()=>D.to.trim()||O[D.o].w;
+const reasons=()=>D.r&&D.r.some(x=>x.trim())?D.r.filter(x=>x.trim()):O[D.o].r;
+function theme(){const[a,b,c]=O[D.o].c,s=document.documentElement.style;s.setProperty('--bg',a);s.setProperty('--bg2',b);s.setProperty('--accent',c)}
+function go(i){step=Math.max(0,Math.min(STEPS.length-1,i));render();scrollTo(0,0)}
+const next=(t='Keep going')=>$('button',{class:'go',onclick:()=>go(step+1)},t+' ✨');
+function render(){clearInterval(timer);theme();music();main.className='in-'+FX[D.o][0];void main.offsetWidth;main.classList.add('go-in');const o=O[D.o];
+ head.replaceChildren($('div',{class:'row'},
+  $('button',{class:'pill',onclick:()=>go(step==='make'?0:step-1)},'← Back'),
+  viewer?$('span',{class:'dim'},o.i+' For '+who()):$('button',{class:'pill',onclick:()=>{step='make';render();scrollTo(0,0)}},'✏️ Make yours'),
+  $('button',{class:'pill','aria-label':sound?'Turn sound off':'Turn sound on',onclick:()=>{sound=!sound;render();tune()}},sound?'🔊':'🔇')),
+  $('nav',{class:'chips','aria-label':'Choose occasion'},...Object.entries(O).map(([k,v])=>$('button',{class:'pill','aria-pressed':String(k===D.o),onclick:()=>{if(k===D.o)return;D.o=k;D.r=null;D.l=null;if(step!=='make')step=0;render()}},v.i+' '+v.n))));
+ const on=head.querySelector('[aria-pressed=true]');requestAnimationFrame(()=>on.parentNode.scrollLeft=on.offsetLeft-on.parentNode.offsetLeft-80);
+ main.replaceChildren();const add=(...e)=>main.append(...e.filter(x=>x!=null));
+ if(step==='make')return form(add);
+ const s=STEPS[step];
+ if(s==='open'){add($('p',{class:'dim'},o.op),$('h1',{},who()),$('button',{class:'hero a-'+FX[D.o][2],'aria-label':'Open your surprise',onclick:()=>{sound=true;boom();go(1);tune()}},o.open),$('p',{},'Tap to open your surprise'));
+  let when=D.date?new Date(D.date+'T00:00'):null;
+  if(MD[D.o]){add($('p',{class:'dim'},`Valentine week, day ${MD[D.o]-6} of 8 · ${MD[D.o]} February`));if(!when){const n=new Date();when=new Date(n.getFullYear(),1,MD[D.o]);if(when<new Date(n.getFullYear(),n.getMonth(),n.getDate()))when.setFullYear(n.getFullYear()+1)}}
+  if(when){const c=$('p',{class:'big'});const tick=()=>{let ms=when-Date.now();c.textContent=ms>0?`⏳ ${Math.floor(ms/864e5)}d ${Math.floor(ms/36e5)%24}h ${Math.floor(ms/6e4)%60}m ${Math.floor(ms/1e3)%60}s to go`:'🎉 The day is here!'};tick();timer=setInterval(tick,1000);add(c)}}
+ if(s==='moment'){let left=5;const msg=$('p',{class:'dim'},o.hint),box=$('div',{class:'items'});
+  for(let i=0;i<5;i++)box.append($('button',{'aria-label':o.it+' '+(i+1),onclick:e=>{const b=e.currentTarget;if(b.className)return;b.className='on';note(440+i*110);const r=b.getBoundingClientRect();boom(25,(r.x+r.width/2)/innerWidth,r.y/innerHeight);if(!--left){msg.textContent=`${o.hi}, ${who()}!`;msg.className='big';tune();boom(150);add(next())}}},o.it));
+  add($('h2',{},o.act),box,msg)}
+ if(s==='wishes'){const list=reasons(),bal=$('div',{class:'balloons'}),out=$('div',{style:'width:100%;display:flex;flex-direction:column;gap:10px'});let left=list.length;
+  list.forEach((t,i)=>bal.append($('button',{class:'balloon','aria-label':'Pop balloon '+(i+1),style:`background:hsl(${i*67+330} 80% 68%);animation-delay:${i*-.5}s`,onclick:e=>{e.currentTarget.classList.add('pop');note(600+i*90,0,.15);out.append($('div',{class:'reason'},$('small',{},'No. '+(i+1)),t));if(!--left){boom();add(next())}}})));
+  add($('h2',{},'Pop the balloons 🎈'),$('p',{class:'dim'},`${list.length} balloons hold ${o.why}`),bal,out)}
+ if(s==='memories'){const ph=D.p.length?D.p:[null,null,null];const strip=$('div',{class:'strip'},...ph.map((p,i)=>$('figure',{class:'photo'},p&&p.startsWith('data:image/')?$('img',{src:p,alt:'Memory '+(i+1)}):$('div',{},['📸','💛','✨'][i%3]),$('figcaption',{class:'big'},p?'Memory '+(i+1):'Your photo here'))));
+  const move=d=>strip.scrollBy({left:d*strip.clientWidth*.85,behavior:'smooth'});
+  const addPh=viewer?null:$('button',{class:'pill',onclick:()=>{step='make';render();document.getElementById('photos').scrollIntoView({block:'center'})}},'📷 Add up to 5 photos');
+  add($('h2',{},'A walk down memory lane'),$('p',{class:'dim'},'Swipe through'),strip,$('div',{class:'row'},$('button',{class:'pill',onclick:()=>move(-1)},'‹ Previous'),$('button',{class:'pill',onclick:()=>move(1)},'Next ›')),addPh,next())}
+ if(s==='letter'){add($('h2',{},`One more thing, ${who()}`),$('p',{class:'dim'},`${D.from} wrote you a letter`));
+  const env=$('button',{class:'env','aria-label':'Open the letter',onclick:()=>{const p=$('div',{class:'paper'});env.replaceWith(p);const text=`Dear ${who()},\n\n${D.l||o.l}\n\n${o.s},\n${D.from}`,ch=Array.from(text);let i=0;const nx=next('See the finale');timer=setInterval(()=>{p.textContent=ch.slice(0,i+=2).join('');if(i>=ch.length){clearInterval(timer);main.append(nx)}},40)}},o.i);add(env)}
+ if(s==='finale'){add($('div',{class:'hero a-'+FX[D.o][2],'aria-hidden':'true'},o.i),$('h1',{},o.hi),$('h1',{style:'color:var(--accent)'},who()+'!'),$('p',{},`Made just for you by ${D.from} 💛`),$('button',{class:'go',onclick:()=>{boom(200,Math.random(),.3);tune()}},'Celebrate again 🎉'),$('button',{class:'ghost',onclick:()=>go(0)},'Replay from the start'));
+  if(!viewer)add($('button',{class:'ghost',onclick:()=>{step='make';render()}},'Send one to someone'));boom(200);tune();let n=0;timer=setInterval(()=>{boom(60,Math.random(),Math.random()*.4);if(++n>5)clearInterval(timer)},700)}
+}
+function form(add){const o=O[D.o];
+ const field=(label,key,attr={})=>{const i=$(attr.area?'textarea':'input',{id:'f-'+key,...(attr.area?{rows:5}:{type:attr.type||'text'}),...(attr.ph?{placeholder:attr.ph}:{})});i.value=D[key]||'';i.oninput=()=>D[key]=i.value;return $('label',{},label,i)};
+ const rs=(D.r||o.r).slice();while(rs.length<5)rs.push('');
+ const count=$('p',{class:'dim',role:'status'}),grid=$('div',{class:'slots',id:'photos'});
+ const shrink=async f=>{const b=await createImageBitmap(f),k=Math.min(1,900/Math.max(b.width,b.height)),c=$('canvas',{width:Math.round(b.width*k),height:Math.round(b.height*k)});c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.78)};
+ const file=$('input',{type:'file',accept:'image/*',multiple:'',id:'f-p',hidden:''});
+ file.onchange=async()=>{let bad=0,extra=0;for(const f of [...file.files]){if(D.p.length>=5){extra++;continue}try{D.p.push(await shrink(f))}catch(e){bad++}}file.value='';slots();if(bad)count.textContent+=' Some files could not be read. Try JPG or PNG.';if(extra)count.textContent+=' Only 5 photos fit.'};
+ function slots(){grid.replaceChildren(...[0,1,2,3,4].map(i=>D.p[i]&&D.p[i].startsWith('data:image/')?$('div',{class:'slot'},$('img',{src:D.p[i],alt:'Photo '+(i+1)}),$('button',{type:'button','aria-label':'Remove photo '+(i+1),onclick:()=>{D.p.splice(i,1);slots()}},'✕')):$('button',{type:'button',class:'slot','aria-label':'Add photo '+(i+1),onclick:()=>file.click()},'＋')));count.textContent=`${D.p.length} of 5 photos added.`}
+ slots();
+ const status=$('p',{role:'status'});
+ const data=()=>({o:D.o,to:D.to.trim(),from:D.from.trim()||'Me',date:D.date,r:D.r,l:D.l,p:D.p});
+ add($('h2',{},`Make a ${o.n} surprise`),$('p',{class:'dim'},'Pick an occasion at the top, then fill in your details.'),
+  $('form',{onsubmit:e=>{e.preventDefault();go(0)}},
+   field('Their name','to',{ph:o.w}),field('Your name','from'),field('Date for the countdown (optional)','date',{type:'date'}),
+   ...rs.map((t,i)=>{const inp=$('input',{id:'f-r'+i,type:'text'});inp.value=t;inp.oninput=()=>{rs[i]=inp.value;D.r=rs.slice()};return $('label',{},'Balloon message '+(i+1),inp)}),
+   field(`Letter (leave empty to use ours)`,'l',{area:1,ph:o.l}),
+   $('h2',{},'📷 Your photos'),grid,file,count,
+   $('button',{class:'go'},'▶ Preview surprise')),
+  $('button',{class:'go',onclick:()=>save(data(),status)},'⬇ Save gift file'),
+  location.protocol.startsWith('http')&&!window.claude?$('button',{class:'pill',onclick:()=>link(data(),status)},'🔗 Copy share link'):null,status)}
+function build(d){const j=JSON.stringify(d).replace(/</g,'\\u003c'),E='</'+'script>';
+ const css=document.getElementById('app-style').textContent,js=document.getElementById('app').textContent;
+ return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A surprise for you</title><style id="app-style">'+css+'</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Kalam:wght@400;700&family=Nunito:wght@400;700;800&display=swap"></head><body><script type="application/json" id="gift">'+j+E+'<script id="app">'+js+E+'</body></html>'}
+async function save(d,st){const name='surprise-'+d.o+'.html',html=build(d);
+ try{if(window.claude){const dl=await window.claude.use('downloads');if(!dl){st.textContent='Saving isn’t available in this view.';return}await dl.save({filename:name,data:html})}
+  else{const a=$('a',{href:URL.createObjectURL(new Blob([html],{type:'text/html'})),download:name});document.body.append(a);a.click();a.remove()}
+  st.textContent='Gift file ready. Send it to them on WhatsApp or email.'}catch(e){st.textContent='The file wasn’t saved. Tap the button to try again.'}}
+async function link(d,st){const b=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({...d,p:[]})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');const u=location.href.split('#')[0]+'#g-'+b;
+ try{await navigator.clipboard.writeText(u);st.textContent='Link copied.'+(d.p.length?' Photos are not in links; use the gift file to include them.':'')}catch(e){st.textContent=u;st.style.overflowWrap='anywhere'}}
+const start=()=>{document.body.append(bg,head,main,cv);render();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(ambient)};
+document.body?start():addEventListener('DOMContentLoaded',start);
+})();
+</script>
